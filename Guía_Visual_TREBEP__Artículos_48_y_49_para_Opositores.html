@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Guía Visual TREBEP: Artículos 48 y 49 para Opositores</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic & Soft Tint Containers */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --error-container: #fee2e2;
+      --sky-container: #e0f5fc;
+      --grape-container: #efe7fa;
+      --pink-container-soft: #fde8f4;
+      --tangerine-container: #ffedd5;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --shadow-tangerine: 0 4px 16px rgb(217 106 0 / 0.2);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4rem);
+      --headline-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.4rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards & Floating Sticker Surfaces */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+    .card.shadow-tangerine { box-shadow: var(--shadow-tangerine); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+    .hero-illustration {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-grape);
+    }
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    /* Pills, Badges, Tags & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge.grape {
+      background: var(--grape-container);
+      color: var(--secondary);
+    }
+    .badge.sky {
+      background: var(--sky-container);
+      color: var(--on-surface);
+    }
+    .badge.tangerine {
+      background: var(--tangerine-container);
+      color: var(--on-surface);
+    }
+    .badge.positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge.warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .badge.new-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.7rem;
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.7rem var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover { background: var(--pink-container-soft); }
+
+    /* Chip / Pill selectors */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: 0.5rem 1rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip[aria-pressed="true"], .chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chip.grape-active[aria-pressed="true"], .chip.grape-active.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: 0.3rem;
+      border-radius: var(--rounded-full);
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.55rem 1.15rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Quick Nav & Progress Bar */
+    .study-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .study-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: 0.4rem 0.9rem;
+      min-height: 44px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--pink-container-soft);
+      color: var(--primary);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      box-shadow: var(--shadow-pink);
+    }
+    .kpi-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .kpi-card:nth-child(4n+4) { box-shadow: var(--shadow-tangerine); }
+    .kpi-value {
+      font-weight: 900;
+      font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+    }
+    .kpi-card:nth-child(3n+2) .kpi-value { color: var(--on-surface); }
+    .kpi-card:nth-child(3n+3) .kpi-value { color: var(--secondary); }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-head-copy {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+
+    /* Study Check Toggle */
+    .study-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: 0.4rem 0.95rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .study-check-btn:hover { transform: var(--pop-scale); }
+    .study-check-btn[aria-pressed="true"] {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Asymmetric Split Layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-wide-left {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Card Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-dense {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Interactive Kinship Simulator */
+    .result-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .result-big {
+      font-weight: 900;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+
+    /* Lollipop / Pill Bar Chart */
+    .lollipop-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lollipop-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .lollipop-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.94rem;
+    }
+    .lollipop-label {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .lollipop-val {
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .lollipop-track {
+      height: 18px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+    }
+    .lollipop-bar {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+      position: relative;
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .lollipop-bar.grape { background: var(--data-2); }
+    .lollipop-bar.sky { background: var(--data-3); }
+    .lollipop-bar.tangerine { background: var(--data-4); }
+
+    /* Permiso Card internals */
+    .permiso-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .permiso-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .permiso-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .permiso-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .letter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 0.8rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .letter-pill.grape { background: var(--secondary); color: var(--on-secondary); }
+    .letter-pill.sky { background: var(--sky-container); color: var(--on-surface); }
+    .letter-pill.tangerine { background: var(--tangerine-container); color: var(--on-surface); }
+
+    .permiso-duration {
+      font-weight: 900;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .exam-tip {
+      background: var(--pink-container-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: 2px;
+    }
+    .exam-tip.grape { background: var(--grape-container); }
+    .exam-tip.sky { background: var(--sky-container); }
+    .exam-tip.warning { background: var(--warning-container); }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    table.chuleta {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    table.chuleta thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: 0.85rem 1rem;
+    }
+    table.chuleta tbody td {
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+    }
+    table.chuleta tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    table.chuleta tbody tr.is-hidden {
+      display: none;
+    }
+
+    /* Timeline Simulator (Art 49.1 a & b) */
+    .timeline-bar {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      min-height: 54px;
+      background: var(--surface-container);
+      padding: 6px;
+      border-radius: var(--rounded-full);
+      align-items: stretch;
+    }
+    .timeline-seg {
+      border-radius: var(--rounded-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.75rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: flex-grow var(--dur-long) var(--ease-bounce);
+    }
+    .seg-oblig { background: var(--data-1); color: var(--on-primary); }
+    .seg-flex { background: var(--data-2); color: var(--on-secondary); }
+    .seg-cuidado { background: var(--data-3); color: var(--on-surface); }
+    .seg-extra { background: var(--data-4); color: var(--on-surface); }
+
+    /* Slider & Inputs */
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-pink);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Collapsible details */
+    details.drawer {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    details.drawer summary::-webkit-details-marker { display: none; }
+    details.drawer[open] .drawer-body {
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz styles */
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.ok { background: var(--positive-container); }
+    .quiz-feedback.ko { background: var(--error-container); }
+
+    /* Footer */
+    .footer-note {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries for cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 460px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 459px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .split-asymmetric, .split-wide-left {
+        grid-template-columns: 1fr;
+      }
+      .timeline-bar {
+        flex-direction: column;
+        border-radius: var(--rounded);
+      }
+      .timeline-seg {
+        min-height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO PANEL -->
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <span class="badge">
+          <i data-lucide="sparkles" width="16" height="16"></i>
+          Guía visual para opositores · TREBEP actualizado
+        </span>
+        <h1 class="display">Domina los Artículos 48 y 49 del <em>TREBEP</em> sin liarte con los días</h1>
+        <p class="prose">
+          Esquema completo, visual y con todas las modificaciones recientes explicadas al detalle: los <strong>15 permisos</strong> del artículo 48, la ampliación a <strong>20 y 34 semanas</strong> en nacimiento y adopción, el permiso parental de 8 semanas y los supuestos especiales de conciliación y protección del artículo 49.
+        </p>
+        <div class="chip-group">
+          <a href="#sec-parentesco" class="btn btn-primary">
+            <i data-lucide="git-fork" width="18" height="18"></i>
+            Empezar por los grados
+          </a>
+          <a href="#sec-simulacro" class="btn btn-secondary">
+            <i data-lucide="check-circle-2" width="18" height="18"></i>
+            Ir al mini-test
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-illustration">
+        <!-- Cute Pop Vector Illustration of Study Stickers -->
+        <svg viewBox="0 0 320 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="24" y="24" width="272" height="222" rx="34" fill="var(--surface-container-low)"/>
+          <circle cx="72" cy="68" r="24" fill="var(--pink-container-soft)"/>
+          <circle cx="256" cy="204" r="28" fill="var(--sky-container)"/>
+          <!-- Floating Sticker Card 1: Art 48 -->
+          <rect x="44" y="48" width="136" height="86" rx="22" fill="var(--primary)"/>
+          <text x="64" y="82" fill="var(--on-primary)" font-family="DM Sans, sans-serif" font-weight="900" font-size="18">ART. 48</text>
+          <text x="64" y="106" fill="var(--on-primary)" font-family="DM Sans, sans-serif" font-weight="700" font-size="13">15 permisos</text>
+          <rect x="64" y="114" width="84" height="8" rx="4" fill="var(--primary-container)"/>
+          <!-- Floating Sticker Card 2: Art 49 -->
+          <rect x="132" y="114" width="144" height="94" rx="22" fill="var(--secondary)"/>
+          <text x="152" y="148" fill="var(--on-secondary)" font-family="DM Sans, sans-serif" font-weight="900" font-size="18">ART. 49</text>
+          <text x="152" y="172" fill="var(--on-secondary)" font-family="DM Sans, sans-serif" font-weight="700" font-size="13">20 / 34 semanas</text>
+          <rect x="152" y="182" width="104" height="8" rx="4" fill="var(--tertiary)"/>
+          <!-- Cute Pill Badge -->
+          <rect x="52" y="168" width="96" height="36" rx="18" fill="var(--tangerine-container)"/>
+          <circle cx="70" cy="186" r="7" fill="var(--data-4)"/>
+          <text x="84" y="191" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="800" font-size="12">10 días</text>
+          <!-- Top Right Star Pill -->
+          <rect x="196" y="42" width="76" height="34" rx="17" fill="var(--positive-container)"/>
+          <text x="211" y="64" fill="var(--positive)" font-family="DM Sans, sans-serif" font-weight="800" font-size="12">Test 10/10</text>
+        </svg>
+      </div>
+    </header>
+
+    <!-- STICKY-FREE STUDY PROGRESS & NAVIGATION STRIP -->
+    <section class="study-bar" aria-label="Progreso de estudio y acceso rápido">
+      <div class="study-bar-top">
+        <div>
+          <span class="kicker">
+            <i data-lucide="bookmark-check" width="15" height="15"></i>
+            Tu mapa de repaso
+          </span>
+          <p class="muted" id="progress-label">Has marcado <strong>0 de 6 bloques</strong> como estudiados. Marca cada bloque al terminarlo.</p>
+        </div>
+        <span class="badge sky tabular" id="progress-badge">0% completado</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <nav class="jump-links" aria-label="Secciones de la guía">
+        <a href="#sec-parentesco" class="jump-pill">1. Grados de parentesco</a>
+        <a href="#sec-art48" class="jump-pill">2. Art. 48 (los 15 permisos)</a>
+        <a href="#sec-chuleta" class="jump-pill">3. Tabla-chuleta Art. 48</a>
+        <a href="#sec-art49-ab" class="jump-pill">4. Art. 49.1 a y b (20/34 sem.)</a>
+        <a href="#sec-art49-cdef" class="jump-pill">5. Parental, violencia y enfermedad grave</a>
+        <a href="#sec-simulacro" class="jump-pill">6. Mini-test de examen</a>
+      </nav>
+    </section>
+
+    <!-- KPI HIGHLIGHTS -->
+    <section class="kpi-grid reveal" aria-label="Cifras clave de examen">
+      <article class="kpi-card">
+        <span class="kicker">Art. 48 · Letra a bis</span>
+        <div class="kpi-value tabular">10 días hábiles</div>
+        <p class="muted">Fallecimiento de cónyuge, pareja de hecho o 1.er grado de consanguinidad. Flexible durante 4 semanas.</p>
+      </article>
+      <article class="kpi-card">
+        <span class="kicker">Art. 48 · Letra a</span>
+        <div class="kpi-value tabular">5 o 4 hábiles</div>
+        <p class="muted">5 días para 1.er grado o conviviente en domicilio; 4 días para 2.º grado (enfermedad grave u hospitalización).</p>
+      </article>
+      <article class="kpi-card">
+        <span class="kicker">Art. 49.1 · a y b</span>
+        <div class="kpi-value tabular">20 / 34 sem.</div>
+        <p class="muted">Nacimiento, adopción o acogimiento: 20 semanas cada progenitor; 34 semanas si hay monoparentalidad.</p>
+      </article>
+      <article class="kpi-card">
+        <span class="kicker">Art. 49.1 · Letra c</span>
+        <div class="kpi-value tabular">8 semanas</div>
+        <p class="muted">Permiso parental hasta los 8 años del menor. No es retribuido y exige 15 días de preaviso.</p>
+      </article>
+    </section>
+
+    <!-- SECCIÓN 1: GRADOS DE PARENTESCO + SIMULADOR -->
+    <section id="sec-parentesco" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">
+            <i data-lucide="heart-handshake" width="15" height="15"></i>
+            Bloque 1 · Base imprescindible antes de memorizar
+          </span>
+          <h2 class="section-title">No falles nunca una pregunta sobre <em>grados</em> de parentesco</h2>
+          <p class="prose">
+            Gran parte de las preguntas trampa del artículo 48 mezclan <strong>consanguinidad</strong> (familia de sangre o adopción) con <strong>afinidad</strong> (familia política de tu cónyuge o pareja de hecho). Aquí tienes el esquema visual y un simulador rápido de días.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" data-block="b1" aria-pressed="false" onclick="toggleStudyBlock('b1')">
+          <i data-lucide="circle" width="16" height="16"></i>
+          Marcar bloque estudiado
+        </button>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- SVG Kinship Diagram -->
+        <article class="card shadow-grape">
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">Mapa visual de 1.er y 2.º grado</h3>
+          <svg viewBox="0 0 540 315" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;" role="img" aria-label="Diagrama de grados de consanguinidad y afinidad hasta segundo grado">
+            <!-- Center: Funcionario -->
+            <rect x="180" y="122" width="180" height="58" rx="29" fill="var(--primary)"/>
+            <text x="270" y="148" text-anchor="middle" fill="var(--on-primary)" font-family="DM Sans, sans-serif" font-weight="800" font-size="14">TÚ (FUNCIONARIO/A)</text>
+            <text x="270" y="167" text-anchor="middle" fill="var(--on-primary)" font-family="DM Sans, sans-serif" font-weight="600" font-size="11.5">+ Cónyuge / Pareja de hecho</text>
+
+            <!-- Connectors -->
+            <line x1="270" y1="122" x2="270" y2="86" stroke="var(--outline-variant)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="270" y1="180" x2="270" y2="216" stroke="var(--outline-variant)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="180" y1="151" x2="146" y2="151" stroke="var(--outline-variant)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="360" y1="151" x2="394" y2="151" stroke="var(--outline-variant)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- 1st Degree -->
+            <rect x="120" y="18" width="300" height="66" rx="20" fill="var(--pink-container-soft)"/>
+            <text x="270" y="42" text-anchor="middle" fill="var(--primary)" font-family="DM Sans, sans-serif" font-weight="800" font-size="12">1.ER GRADO</text>
+            <text x="270" y="60" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="700" font-size="13">Consanguinidad: Padres e hijos</text>
+            <text x="270" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-family="DM Sans, sans-serif" font-weight="600" font-size="11.5">Afinidad: Suegros, yernos y nueras</text>
+
+            <!-- 2nd Degree -->
+            <rect x="105" y="218" width="330" height="78" rx="20" fill="var(--sky-container)"/>
+            <text x="270" y="241" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="800" font-size="12">2.º GRADO (CONSANGUINIDAD Y AFINIDAD)</text>
+            <text x="270" y="261" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="700" font-size="13">Abuelos · Nietos · Hermanos</text>
+            <text x="270" y="280" text-anchor="middle" fill="var(--on-surface-variant)" font-family="DM Sans, sans-serif" font-weight="600" font-size="11.5">2.º Afinidad: Cuñados y abuelos/nietos políticos</text>
+
+            <!-- Left Badge: Conviviente -->
+            <rect x="10" y="114" width="136" height="74" rx="20" fill="var(--tangerine-container)"/>
+            <text x="78" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="800" font-size="11.5">CONVIVIENTE</text>
+            <text x="78" y="156" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="700" font-size="11.5">Mismo domicilio</text>
+            <text x="78" y="172" text-anchor="middle" fill="var(--on-surface-variant)" font-family="DM Sans, sans-serif" font-weight="600" font-size="11">+ cuidado efectivo</text>
+
+            <!-- Right Badge: Pareja de hecho -->
+            <rect x="394" y="114" width="136" height="74" rx="20" fill="var(--grape-container)"/>
+            <text x="462" y="138" text-anchor="middle" fill="var(--secondary)" font-family="DM Sans, sans-serif" font-weight="800" font-size="11.5">CLAVE EN 48 h)</text>
+            <text x="462" y="156" text-anchor="middle" fill="var(--on-surface)" font-family="DM Sans, sans-serif" font-weight="700" font-size="11.5">Incluye familiar</text>
+            <text x="462" y="172" text-anchor="middle" fill="var(--on-surface-variant)" font-family="DM Sans, sans-serif" font-weight="600" font-size="11">de pareja de hecho</text>
+          </svg>
+        </article>
+
+        <!-- Interactive Kinship Calculator -->
+        <article class="card shadow-pink">
+          <div style="display:grid; gap:var(--space-md);">
+            <div>
+              <span class="kicker">Simulador de examen · Art. 48 a, a bis, i</span>
+              <h3 class="subhead">¿Cuántos días corresponden según el familiar?</h3>
+            </div>
+
+            <div class="control-field">
+              <span class="control-label">1. Elige el supuesto</span>
+              <div class="chip-group" id="kin-event-group">
+                <button type="button" class="chip active" data-event="hosp" aria-pressed="true" onclick="setKinEvent('hosp')">Accidente / hospitalización</button>
+                <button type="button" class="chip" data-event="death_same" aria-pressed="false" onclick="setKinEvent('death_same')">Fallecimiento (misma loc.)</button>
+                <button type="button" class="chip" data-event="death_diff" aria-pressed="false" onclick="setKinEvent('death_diff')">Fallecimiento (distinta loc.)</button>
+                <button type="button" class="chip" data-event="very_grave" aria-pressed="false" onclick="setKinEvent('very_grave')">Enfermedad muy grave</button>
+              </div>
+            </div>
+
+            <div class="control-field">
+              <span class="control-label">2. Elige el vínculo</span>
+              <div class="chip-group" id="kin-rel-group">
+                <button type="button" class="chip grape-active active" data-rel="spouse" aria-pressed="true" onclick="setKinRel('spouse')">Cónyuge / Pareja hecho</button>
+                <button type="button" class="chip grape-active" data-rel="g1c" aria-pressed="false" onclick="setKinRel('g1c')">1.er grado consanguinidad</button>
+                <button type="button" class="chip grape-active" data-rel="g1a" aria-pressed="false" onclick="setKinRel('g1a')">1.er grado afinidad</button>
+                <button type="button" class="chip grape-active" data-rel="g2" aria-pressed="false" onclick="setKinRel('g2')">2.º grado (consang./afin.)</button>
+                <button type="button" class="chip grape-active" data-rel="conviv" aria-pressed="false" onclick="setKinRel('conviv')">Conviviente en domicilio</button>
+              </div>
+            </div>
+
+            <div class="result-well" aria-live="polite">
+              <span class="badge" id="kin-badge">Art. 48 a)</span>
+              <div class="result-big tabular" id="kin-result">5 días hábiles</div>
+              <p class="prose" id="kin-explain">
+                Por accidente o enfermedad graves, hospitalización o intervención quirúrgica sin hospitalización que precise reposo domiciliario del cónyuge o pareja de hecho.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: ARTÍCULO 48 EN 4 BLOQUES VISUALES -->
+    <section id="sec-art48" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">
+            <i data-lucide="layers" width="15" height="15"></i>
+            Bloque 2 · Artículo 48 (Permisos de los funcionarios públicos)
+          </span>
+          <h2 class="section-title">Los 15 permisos del Art. 48 explicados por grupos de memoria</h2>
+          <p class="prose">
+            Memorizar letras sueltas de la <strong>a)</strong> a la <strong>n)</strong> cuesta el doble que agruparlas por su lógica: cuidados y duelo, familia y crianza, vida personal y deberes, y derechos colectivos o solidarios.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" data-block="b2" aria-pressed="false" onclick="toggleStudyBlock('b2')">
+          <i data-lucide="circle" width="16" height="16"></i>
+          Marcar bloque estudiado
+        </button>
+      </div>
+
+      <!-- BLOQUE A: Cuidados y Fallecimiento + Lollipop Chart -->
+      <div class="split-wide-left">
+        <div class="card-grid">
+          <article class="permiso-card">
+            <div class="permiso-head">
+              <span class="letter-pill">48 a)</span>
+              <span class="badge">Hábiles</span>
+            </div>
+            <h3 class="subhead">Enfermedad grave u hospitalización</h3>
+            <div class="permiso-duration tabular">5 días / 4 días</div>
+            <p class="muted">
+              Cubre accidente o enfermedad graves, hospitalización o intervención quirúrgica sin hospitalización que precise <strong>reposo domiciliario</strong>.
+            </p>
+            <div class="exam-tip">
+              <strong>5 días hábiles:</strong> cónyuge, pareja de hecho, 1.er grado (consang. o afinidad) o <strong>conviviente en el mismo domicilio</strong> que requiera cuidado efectivo.
+            </div>
+            <div class="exam-tip sky">
+              <strong>4 días hábiles:</strong> familiar dentro del <strong>2.º grado</strong> de consanguinidad o afinidad.
+            </div>
+          </article>
+
+          <article class="permiso-card">
+            <div class="permiso-head">
+              <span class="letter-pill grape">48 a bis)</span>
+              <span class="badge new-tag">Modificado</span>
+            </div>
+            <h3 class="subhead">Fallecimiento (con uso flexible)</h3>
+            <div class="permiso-duration tabular">10 / 5 / 3 días</div>
+            <p class="muted">
+              <strong>10 días hábiles:</strong> cónyuge, pareja de hecho o 1.er grado de <strong>consanguinidad</strong>.<br>
+              <strong>3 días (misma loc.) / 5 días (distinta):</strong> 1.er grado de <strong>afinidad</strong> y 2.º grado (consang. o afinidad).
+            </p>
+            <div class="exam-tip grape">
+              <strong>¡Novedad clave!</strong> Se inicia a voluntad dentro de las <strong>4 semanas</strong> posteriores al fallecimiento, y puede disfrutarse de forma <strong>discontinua</strong> si las necesidades del servicio lo permiten.
+            </div>
+          </article>
+
+          <article class="permiso-card">
+            <div class="permiso-head">
+              <span class="letter-pill tangerine">48 i)</span>
+              <span class="badge positive">Retribuido</span>
+            </div>
+            <h3 class="subhead">Enfermedad muy grave de 1.er grado</h3>
+            <div class="permiso-duration tabular">Hasta 50% · 1 mes</div>
+            <p class="muted">
+              Reducción de hasta la mitad de la jornada laboral, con <strong>carácter retribuido</strong>, por el plazo máximo de <strong>un mes</strong> para atender a un familiar de 1.er grado.
+            </p>
+            <div class="exam-tip warning">
+              <strong>Si hay varios titulares</strong> por el mismo hecho causante, puede prorratearse entre ellos respetando el tope máximo total de 1 mes.
+            </div>
+          </article>
+        </div>
+
+        <!-- Lollipop Chart comparing days -->
+        <aside class="card shadow-sky">
+          <span class="kicker">Comparativa visual · Días hábiles</span>
+          <h3 class="subhead" style="margin-bottom: var(--space-md);">Escala rápida de cuidados y duelo</h3>
+          <div class="lollipop-list">
+            <div class="lollipop-row">
+              <div class="lollipop-meta">
+                <span class="lollipop-label">Fallecimiento cónyuge / pareja / 1.º consang.</span>
+                <span class="lollipop-val tabular">10 hábiles</span>
+              </div>
+              <div class="lollipop-track"><div class="lollipop-bar" style="width: 100%;"></div></div>
+            </div>
+            <div class="lollipop-row">
+              <div class="lollipop-meta">
+                <span class="lollipop-label">Accidente/hosp. 1.º grado o conviviente</span>
+                <span class="lollipop-val tabular">5 hábiles</span>
+              </div>
+              <div class="lollipop-track"><div class="lollipop-bar grape" style="width: 50%;"></div></div>
+            </div>
+            <div class="lollipop-row">
+              <div class="lollipop-meta">
+                <span class="lollipop-label">Fallecimiento 1.º afin. o 2.º (otra loc.)</span>
+                <span class="lollipop-val tabular">5 hábiles</span>
+              </div>
+              <div class="lollipop-track"><div class="lollipop-bar grape" style="width: 50%;"></div></div>
+            </div>
+            <div class="lollipop-row">
+              <div class="lollipop-meta">
+                <span class="lollipop-label">Accidente/hosp. 2.º grado</span>
+                <span class="lollipop-val tabular">4 hábiles</span>
+              </div>
+              <div class="lollipop-track"><div class="lollipop-bar sky" style="width: 40%;"></div></div>
+            </div>
+            <div class="lollipop-row">
+              <div class="lollipop-meta">
+                <span class="lollipop-label">Fallecimiento 1.º afin. o 2.º (misma loc.)</span>
+                <span class="lollipop-val tabular">3 hábiles</span>
+              </div>
+              <div class="lollipop-track"><div class="lollipop-bar tangerine" style="width: 30%;"></div></div>
+            </div>
+          </div>
+          <p class="muted" style="margin-top: var(--space-md);">
+            Truco mnemotécnico: en fallecimiento, el <strong>1.er grado de afinidad</strong> (suegros, yerno/nuera) va con el 2.º grado (3/5 días), no con los 10 días del 1.er grado de consanguinidad.
+          </p>
+        </aside>
+      </div>
+
+      <!-- BLOQUE B: Embarazo, Lactancia, Prematuros y Guarda Legal -->
+      <div class="card-grid">
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill">48 e)</span>
+            <span class="badge new-tag">Trans gestantes</span>
+          </div>
+          <h3 class="subhead">Prenatales, preparación e idoneidad</h3>
+          <div class="permiso-duration">Tiempo indispensable</div>
+          <p class="muted">
+            Exámenes prenatales y técnicas de preparación al parto (el término embarazadas incluye a <strong>personas funcionarias trans gestantes</strong>). En adopción/acogimiento: sesiones de información/preparación e informes psicológicos y sociales previos a la idoneidad dentro de la jornada.
+          </p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill grape">48 f)</span>
+            <span class="badge grape">Individual</span>
+          </div>
+          <h3 class="subhead">Lactancia (&lt; 12 meses)</h3>
+          <div class="permiso-duration tabular">1 hora / día</div>
+          <p class="muted">
+            Divisible en 2 fracciones, o reducible en 30 min al inicio y fin, o 1 h al inicio o al final. Incremento proporcional en parto/adopción/acogimiento múltiple. Derecho individual e <strong>intransferible</strong>.
+          </p>
+          <div class="exam-tip grape">
+            <strong>Acumulación en jornadas completas:</strong> solo se disfruta tras finalizar los <strong>ordinales 1.º y 2.º</strong> del art. 49.1 a) o b) (las 6 + 11 semanas, o 6 + 22 en monoparentalidad, más ampliaciones).
+          </div>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill sky">48 g)</span>
+            <span class="badge sky">Doble vía</span>
+          </div>
+          <h3 class="subhead">Prematuros o hospitalizados al nacer</h3>
+          <div class="permiso-duration tabular">2 h + hasta 2 h</div>
+          <p class="muted">
+            <strong>Ausencia de máx. 2 horas diarias</strong> percibiendo las <strong>retribuciones íntegras</strong>. Adicionalmente, derecho a <strong>reducir jornada hasta máx. 2 horas</strong> con disminución proporcional de retribuciones.
+          </p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill tangerine">48 h)</span>
+            <span class="badge warning">No retribuida la parte reducida</span>
+          </div>
+          <h3 class="subhead">Guarda legal y cuidados paliativos</h3>
+          <div class="permiso-duration">Reducción proporcional</div>
+          <p class="muted">
+            Cuidado directo de menor de <strong>12 años</strong>, mayor que requiera especial dedicación o persona con discapacidad sin actividad retribuida. También cónyuge, pareja de hecho o familiar hasta 2.º grado (<strong>incluido consanguíneo de la pareja de hecho</strong>) que no pueda valerse y sin actividad retribuida, o por <strong>cuidados paliativos</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- BLOQUE C y D: Personales, Deberes y Solidaridad -->
+      <div class="card-grid-dense">
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill">48 b)</span>
+            <span class="tag">Domicilio</span>
+          </div>
+          <h3 class="subhead">Traslado de domicilio</h3>
+          <div class="permiso-duration tabular">1 día</div>
+          <p class="muted">Sin cambio de residencia.</p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill grape">48 c)</span>
+            <span class="tag">Representación</span>
+          </div>
+          <h3 class="subhead">Funciones sindicales</h3>
+          <div class="permiso-duration">Según se determine</div>
+          <p class="muted">Funciones sindicales o de representación del personal.</p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill sky">48 d)</span>
+            <span class="tag">Formación</span>
+          </div>
+          <h3 class="subhead">Exámenes finales</h3>
+          <div class="permiso-duration">Días de celebración</div>
+          <p class="muted">Exámenes finales y demás pruebas definitivas de aptitud.</p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill">48 j)</span>
+            <span class="tag">Deber público</span>
+          </div>
+          <h3 class="subhead">Deber inexcusable</h3>
+          <div class="permiso-duration">Tiempo indispensable</div>
+          <p class="muted">Carácter público o personal y deberes de conciliación familiar y laboral.</p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill grape">48 k)</span>
+            <span class="tag">Moscosos</span>
+          </div>
+          <h3 class="subhead">Asuntos particulares</h3>
+          <div class="permiso-duration tabular">6 días / año</div>
+          <p class="muted">Días de libre disposición anuales.</p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill sky">48 l)</span>
+            <span class="tag">Pareja</span>
+          </div>
+          <h3 class="subhead">Matrimonio o pareja hecho</h3>
+          <div class="permiso-duration tabular">15 días</div>
+          <p class="muted">Matrimonio o registro/constitución formalizada por documento público de pareja de hecho.</p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill tangerine">48 m)</span>
+            <span class="tag">Solidaridad</span>
+          </div>
+          <h3 class="subhead">Donación órganos/tejidos</h3>
+          <div class="permiso-duration">Tiempo indispensable</div>
+          <p class="muted">Actos preparatorios dentro de la jornada de trabajo.</p>
+        </article>
+
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill">48 n)</span>
+            <span class="badge new-tag">Novedad</span>
+          </div>
+          <h3 class="subhead">Ayuda para morir (LO 3/2021)</h3>
+          <div class="permiso-duration">El día de la prestación</div>
+          <p class="muted">Día en que se practique o autoadministre la eutanasia, si la persona funcionaria fue designada para acompañarla.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TABLA-CHULETA FILTRABLE DEL ARTÍCULO 48 -->
+    <section id="sec-chuleta" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">
+            <i data-lucide="table-properties" width="15" height="15"></i>
+            Bloque 3 · Tabla-chuleta de repaso rápido
+          </span>
+          <h2 class="section-title">Todos los permisos del Art. 48 de un vistazo</h2>
+          <p class="prose">
+            Filtra por tipo de retribución o por novedades recientes para repasar justo antes del examen.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" data-block="b3" aria-pressed="false" onclick="toggleStudyBlock('b3')">
+          <i data-lucide="circle" width="16" height="16"></i>
+          Marcar bloque estudiado
+        </button>
+      </div>
+
+      <article class="card shadow-grape">
+        <div class="chip-group" style="margin-bottom: var(--space-md);" role="group" aria-label="Filtrar tabla del artículo 48">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true" onclick="filterArt48('all', this)">Todos (15)</button>
+          <button type="button" class="chip" data-filter="novedad" aria-pressed="false" onclick="filterArt48('novedad', this)">Modificados / Clave test</button>
+          <button type="button" class="chip" data-filter="reduccion" aria-pressed="false" onclick="filterArt48('reduccion', this)">Con reducción salarial</button>
+          <button type="button" class="chip" data-filter="indisp" aria-pressed="false" onclick="filterArt48('indisp', this)">Tiempo indispensable</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="chuleta" id="tabla-art48">
+            <thead>
+              <tr>
+                <th>Letra</th>
+                <th>Permiso</th>
+                <th>Duración / Condición</th>
+                <th>Detalle clave de examen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-tags="novedad">
+                <td><strong>a)</strong></td>
+                <td>Accidente/enfermedad grave, hospitalización o reposo domiciliario</td>
+                <td class="tabular"><strong>5 hábiles</strong> (1.º o conviviente) · <strong>4 hábiles</strong> (2.º)</td>
+                <td>Incluye cualquier persona distinta que conviva en el mismo domicilio y requiera cuidado efectivo.</td>
+              </tr>
+              <tr data-tags="novedad">
+                <td><strong>a bis)</strong></td>
+                <td>Fallecimiento</td>
+                <td class="tabular"><strong>10 hábiles</strong> (cónyuge, pareja, 1.º cons.) · <strong>3/5 hábiles</strong> (1.º afin. o 2.º)</td>
+                <td>3 misma loc., 5 distinta. Inicio dentro de 4 semanas posteriores y posible disfrute discontinuo.</td>
+              </tr>
+              <tr data-tags="">
+                <td><strong>b)</strong></td>
+                <td>Traslado de domicilio</td>
+                <td class="tabular"><strong>1 día</strong></td>
+                <td>Sin cambio de residencia.</td>
+              </tr>
+              <tr data-tags="">
+                <td><strong>c)</strong></td>
+                <td>Funciones sindicales / representación</td>
+                <td>Según se determine</td>
+                <td>En los términos legal o reglamentariamente fijados.</td>
+              </tr>
+              <tr data-tags="">
+                <td><strong>d)</strong></td>
+                <td>Exámenes finales y pruebas definitivas aptitud</td>
+                <td>Durante los días de celebración</td>
+                <td>Solo pruebas definitivas de aptitud o exámenes finales.</td>
+              </tr>
+              <tr data-tags="novedad indisp">
+                <td><strong>e)</strong></td>
+                <td>Prenatales, preparación parto / adopción</td>
+                <td><strong>Tiempo indispensable</strong> (en jornada)</td>
+                <td>Embarazadas incluye personas funcionarias trans gestantes. En adopción: sesiones e informes de idoneidad.</td>
+              </tr>
+              <tr data-tags="novedad">
+                <td><strong>f)</strong></td>
+                <td>Lactancia hijo &lt; 12 meses</td>
+                <td class="tabular"><strong>1 hora/día</strong> (o 2 fracciones; o -30m/-1h)</td>
+                <td>Individual e intransferible. Acumulable solo tras finalizar ordinales 1.º y 2.º de art. 49.1 a) o b).</td>
+              </tr>
+              <tr data-tags="reduccion">
+                <td><strong>g)</strong></td>
+                <td>Hijos prematuros u hospitalizados tras parto</td>
+                <td class="tabular"><strong>2 h</strong> íntegras + hasta <strong>2 h</strong> reducción prop.</td>
+                <td>Combina ausencia retribuida íntegra y reducción adicional con disminución proporcional.</td>
+              </tr>
+              <tr data-tags="reduccion">
+                <td><strong>h)</strong></td>
+                <td>Guarda legal y cuidados paliativos</td>
+                <td>Reducción con <strong>disminución proporcional</strong></td>
+                <td>&lt; 12 años, mayor, discapacidad sin sueldo, hasta 2.º grado (incl. consanguíneo de pareja de hecho) y paliativos.</td>
+              </tr>
+              <tr data-tags="novedad">
+                <td><strong>i)</strong></td>
+                <td>Enfermedad muy grave 1.er grado</td>
+                <td class="tabular">Reducción hasta <strong>50% · Máx. 1 mes</strong></td>
+                <td><strong>Carácter retribuido.</strong> Prorrateable entre varios titulares sin superar 1 mes en total.</td>
+              </tr>
+              <tr data-tags="indisp">
+                <td><strong>j)</strong></td>
+                <td>Deber inexcusable y conciliación</td>
+                <td><strong>Tiempo indispensable</strong></td>
+                <td>Deber inexcusable de carácter público o personal y conciliación familiar/laboral.</td>
+              </tr>
+              <tr data-tags="">
+                <td><strong>k)</strong></td>
+                <td>Asuntos particulares</td>
+                <td class="tabular"><strong>6 días al año</strong></td>
+                <td>Permiso básico del TREBEP.</td>
+              </tr>
+              <tr data-tags="novedad">
+                <td><strong>l)</strong></td>
+                <td>Matrimonio o pareja de hecho</td>
+                <td class="tabular"><strong>15 días</strong></td>
+                <td>Incluye registro o constitución formalizada por documento público de pareja de hecho.</td>
+              </tr>
+              <tr data-tags="indisp">
+                <td><strong>m)</strong></td>
+                <td>Donación de órganos o tejidos</td>
+                <td><strong>Tiempo indispensable</strong></td>
+                <td>Para actos preparatorios dentro de la jornada de trabajo.</td>
+              </tr>
+              <tr data-tags="novedad">
+                <td><strong>n)</strong></td>
+                <td>Prestación de ayuda para morir</td>
+                <td><strong>El día</strong> de práctica o autoadministración</td>
+                <td>LO 3/2021 (eutanasia), si la persona funcionaria fue designada para acompañarla.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN 4: ARTÍCULO 49.1 a) y b) + SIMULADOR DE SEMANAS -->
+    <section id="sec-art49-ab" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">
+            <i data-lucide="baby" width="15" height="15"></i>
+            Bloque 4 · Artículo 49.1 a) y b) + Art. 49.2
+          </span>
+          <h2 class="section-title">El puzzle de las <em>20 y 34 semanas</em> en nacimiento y adopción</h2>
+          <p class="prose">
+            Tanto en <strong>nacimiento</strong> (49.1 a) como en <strong>adopción, guarda con fines de adopción o acogimiento</strong> temporal (≥ 1 año) o permanente (49.1 b), la duración general sube a <strong>20 semanas</strong> por persona progenitora (y <strong>34 semanas</strong> en monoparentalidad), repartidas en 3 tramos con plazos distintos.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" data-block="b4" aria-pressed="false" onclick="toggleStudyBlock('b4')">
+          <i data-lucide="circle" width="16" height="16"></i>
+          Marcar bloque estudiado
+        </button>
+      </div>
+
+      <!-- Interactive Weeks Timeline Calculator -->
+      <article class="card shadow-pink">
+        <div style="display:grid; gap:var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <span class="kicker">Simulador interactivo de tramos</span>
+              <h3 class="subhead">Calcula el reparto exacto de semanas según el caso</h3>
+            </div>
+            <div class="segmented" role="group" aria-label="Tipo de familia">
+              <button type="button" id="btn-biparental" aria-pressed="true" onclick="setFamilyType('bi')">Biparental (20 sem. c/u)</button>
+              <button type="button" id="btn-monoparental" aria-pressed="false" onclick="setFamilyType('mono')">Monoparental (34 sem.)</button>
+            </div>
+          </div>
+
+          <!-- Extra conditions controls -->
+          <div class="split-asymmetric">
+            <div style="display:grid; gap:var(--space-md);">
+              <span class="control-label">Supuestos de ampliación (Art. 49.1 a y 49.2.1.ª)</span>
+              <div class="chip-group">
+                <button type="button" class="chip" id="toggle-discap" aria-pressed="false" onclick="toggleExtra('discap')">
+                  <i data-lucide="plus-circle" width="16" height="16"></i>
+                  Discapacidad del menor (+2 sem. totales)
+                </button>
+                <button type="button" class="chip" id="toggle-multi" aria-pressed="false" onclick="toggleExtra('multi')">
+                  <i data-lucide="users" width="16" height="16"></i>
+                  Parto/adopción múltiple (+2 sem. por cada hijo extra)
+                </button>
+              </div>
+            </div>
+
+            <div class="control-field">
+              <label for="slider-hosp" class="control-label">Hospitalización del neonato tras el parto (máx. 13 semanas): <strong id="hosp-val" class="tabular">0 semanas</strong></label>
+              <input type="range" id="slider-hosp" min="0" max="13" value="0" oninput="syncHospFromSlider(this.value)">
+            </div>
+          </div>
+
+          <!-- Dynamic Visual Timeline Bar -->
+          <div style="display:grid; gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="kicker">Distribución visual del permiso (por persona titular)</span>
+              <span class="badge new-tag tabular" id="total-weeks-badge">Total: 20 semanas</span>
+            </div>
+            <div class="timeline-bar" aria-live="polite">
+              <div class="timeline-seg seg-oblig" id="seg-oblig" style="flex-grow: 6;">1.º: 6 sem. oblig.</div>
+              <div class="timeline-seg seg-flex" id="seg-flex" style="flex-grow: 11;">2.º: 11 sem. (&lt;12 m)</div>
+              <div class="timeline-seg seg-cuidado" id="seg-cuidado" style="flex-grow: 3;">3.º: 3 sem. (&lt;8 a)</div>
+              <div class="timeline-seg seg-extra" id="seg-extra" style="display:none; flex-grow: 0;">+0 sem.</div>
+            </div>
+          </div>
+
+          <!-- 3 Tramos Breakdown Cards -->
+          <div class="card-grid">
+            <div class="exam-tip">
+              <strong id="card-tramo1-title">1.º Descanso obligatorio: 6 semanas</strong>
+              <span>Ininterrumpidas inmediatamente tras el parto, resolución judicial o decisión administrativa. <strong>Siempre a jornada completa.</strong></span>
+            </div>
+            <div class="exam-tip grape">
+              <strong id="card-tramo2-title">2.º Descanso acumulado o interrumpido: 11 semanas</strong>
+              <span>En semanas completas hasta los <strong>12 meses</strong> del menor (jornada completa o parcial; preaviso de <strong>15 días</strong> si es interrumpido). En monoparentalidad: <strong>22 semanas</strong>.</span>
+            </div>
+            <div class="exam-tip sky">
+              <strong id="card-tramo3-title">3.º Cuidado del menor: 3 semanas</strong>
+              <span>Por semanas (acumuladas o interrumpidas) hasta que cumpla <strong>8 años</strong>. Preaviso de <strong>15 días</strong> si es interrumpido. En monoparentalidad: <strong>6 semanas</strong>.</span>
+            </div>
+          </div>
+
+          <p class="muted" id="extra-explanation">
+            En biparentalidad, cada progenitor recibe 1 semana extra por discapacidad o por cada hijo distinto del primero en parto/adopción múltiple. En monoparentalidad, la única persona progenitora disfruta las ampliaciones completas (+2 semanas).
+          </p>
+        </div>
+      </article>
+
+      <!-- Collapsible 8 Reglas Comunes & Peculiaridades -->
+      <div class="split-asymmetric">
+        <article class="card shadow-sky">
+          <span class="kicker">Peculiaridades importantes · 49.1 a) y b)</span>
+          <h3 class="subhead" style="margin-bottom: var(--space-sm);">Detalles que caen en supuestos prácticos</h3>
+          <ul style="margin:0; padding-left: 1.2rem; display:grid; gap: var(--space-xs);">
+            <li><strong>Madre biológica (49.1 a):</strong> incluye expresamente a las <strong>personas trans gestantes</strong>.</li>
+            <li><strong>Fallecimiento del hijo o menor:</strong> la duración del permiso <strong>no se reduce</strong>, salvo que tras las 6 semanas obligatorias se solicite la reincorporación.</li>
+            <li><strong>Adopción / acogimiento internacional (49.1 b):</strong> si exige desplazamiento previo al país de origen, permiso adicional de hasta <strong>2 meses</strong> percibiendo <strong>exclusivamente retribuciones básicas</strong>. Además, el permiso principal puede iniciarse hasta <strong>4 semanas antes</strong> de la resolución.</li>
+            <li><strong>Acogimiento temporal:</strong> debe tener una duración <strong>no inferior a un año</strong>.</li>
+          </ul>
+        </article>
+
+        <details class="drawer" open>
+          <summary>
+            <span>Las 8 reglas comunes del Art. 49.2 (Desplegable)</span>
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+          </summary>
+          <div class="drawer-body">
+            <p class="muted"><strong>1.ª Ampliaciones:</strong> +2 semanas por discapacidad o por cada hijo distinto del primero en parto/adopción múltiple (1 c/u; completas en monoparentalidad).</p>
+            <p class="muted"><strong>2.ª Jornada:</strong> Las 6 obligatorias son a jornada completa. Los ordinales 2.º y 3.º pueden ser a jornada completa o a tiempo parcial (si necesidades del servicio lo permiten).</p>
+            <p class="muted"><strong>3.ª Preaviso:</strong> Disfrute interrumpido (ordinales 2.º y 3.º) exige <strong>15 días</strong> de preaviso y por <strong>semanas completas</strong>.</p>
+            <p class="muted"><strong>4.ª Aplazamiento en el 3.º:</strong> Si ambos trabajan en la misma unidad y el ordinal 3.º altera seriamente el servicio, la Administración puede aplazarlo por un período razonable, justificado por escrito tras ofrecer alternativa más flexible.</p>
+            <p class="muted"><strong>5.ª Formación:</strong> Tras el descanso obligatorio (6 sem.), se puede participar en cursos de formación convocados por la Administración.</p>
+            <p class="muted"><strong>6.ª Fallecimiento de un progenitor:</strong> El otro puede usar la totalidad o la parte que reste del permiso.</p>
+            <p class="muted"><strong>7.ª Efectos:</strong> Computa como <strong>servicio efectivo</strong> a todos los efectos, con plenitud de derechos económicos.</p>
+            <p class="muted"><strong>8.ª Reincorporación:</strong> En términos no menos favorables y beneficiándose de mejoras durante la ausencia.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: ARTÍCULO 49.1 c), d), e) y f) -->
+    <section id="sec-art49-cdef" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">
+            <i data-lucide="shield-check" width="15" height="15"></i>
+            Bloque 5 · Artículo 49.1 letras c), d), e) y f)
+          </span>
+          <h2 class="section-title">Permiso parental, violencia de género, cáncer infantil y terrorismo</h2>
+          <p class="prose">
+            Aquí se concentran las preguntas más técnicas sobre <strong>retribución</strong> (cuándo se cobra el 100% y cuándo no) y los <strong>límites de edad</strong> ampliados hasta 23, 26 años o sin límite en el permiso por enfermedad grave del menor.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" data-block="b5" aria-pressed="false" onclick="toggleStudyBlock('b5')">
+          <i data-lucide="circle" width="16" height="16"></i>
+          Marcar bloque estudiado
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <!-- 49.1 c) -->
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill grape">49.1 c)</span>
+            <span class="badge warning">No retribuido</span>
+          </div>
+          <h3 class="subhead">Permiso parental (hasta 8 años)</h3>
+          <div class="permiso-duration tabular">Máx. 8 semanas</div>
+          <p class="muted">
+            Para el cuidado de hijo/a o menor acogido por tiempo superior a 1 año, hasta que cumpla <strong>8 años</strong>. Continuas o discontinuas, a tiempo completo o parcial (según necesidades del servicio).
+          </p>
+          <div class="exam-tip grape">
+            <strong>Reglas clave:</strong> Individual e intransferible; <strong>15 días de preaviso</strong>; por <strong>semanas completas</strong>. Si coinciden ambos en la misma unidad, posible aplazamiento justificado por escrito tras alternativa flexible.
+          </div>
+          <div class="exam-tip warning">
+            <strong>¡No confundir!</strong> El 49.1 a.3.º da <strong>3 semanas retribuidas</strong> (6 en monoparentalidad) hasta los 8 años; el 49.1 c) da hasta <strong>8 semanas NO retribuidas</strong>.
+          </div>
+        </article>
+
+        <!-- 49.1 d) -->
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill">49.1 d)</span>
+            <span class="badge positive">Íntegras si ≤ 1/3</span>
+          </div>
+          <h3 class="subhead">Violencia de género o sexual</h3>
+          <div class="permiso-duration tabular">≤ 1/3 = 100% sueldo</div>
+          <p class="muted">
+            Faltas de asistencia totales o parciales justificadas según determinen servicios sociales de atención o salud. Derecho a reducción de jornada (con disminución proporcional) o reordenación del tiempo de trabajo (horario flexible/adaptación).
+          </p>
+          <div class="exam-tip">
+            <strong>Pregunta estrella:</strong> La funcionaria pública mantendrá sus <strong>retribuciones íntegras</strong> cuando reduzca su jornada en <strong>un tercio o menos</strong>.
+          </div>
+        </article>
+
+        <!-- 49.1 f) -->
+        <article class="permiso-card">
+          <div class="permiso-head">
+            <span class="letter-pill sky">49.1 f)</span>
+            <span class="badge sky">Ley 29/2011</span>
+          </div>
+          <h3 class="subhead">Víctimas del terrorismo</h3>
+          <div class="permiso-duration">Reducción o reordenación</div>
+          <p class="muted">
+            Para funcionarios que sufrieron daños físicos/psíquicos, su cónyuge o relación análoga, hijos de heridos/fallecidos (si son funcionarios y víctimas), y funcionarios amenazados (art. 5 Ley 29/2011) previo reconocimiento del Ministerio del Interior o sentencia firme.
+          </p>
+          <div class="exam-tip sky">
+            <strong>Efecto:</strong> Reducción proporcional de jornada o reordenación horaria mientras resulte necesaria para su protección y asistencia social integral.
+          </div>
+        </article>
+      </div>
+
+      <!-- 49.1 e) Cáncer u otra enfermedad grave - Highlight Card + Age Lollipop -->
+      <article class="card shadow-tangerine card-wrapper">
+        <div class="card-inner-split">
+          <div style="display:grid; gap:var(--space-md); align-content:start;">
+            <div class="permiso-head">
+              <span class="letter-pill tangerine">49.1 e)</span>
+              <span class="badge positive">Retribuciones íntegras · ≥ 50%</span>
+            </div>
+            <h3 class="subhead">Cuidado de hijo menor con cáncer o enfermedad grave</h3>
+            <p class="prose">
+              Reducción de jornada de <strong>al menos la mitad (≥ 50%)</strong> percibiendo <strong>retribuciones íntegras</strong>, siempre que trabajen ambos progenitores/adoptantes/acogedores (o exista monoparentalidad).
+            </p>
+            <ul style="margin:0; padding-left:1.2rem; display:grid; gap:var(--space-xs); font-size:0.95rem;">
+              <li><strong>Si ambos reúnen requisitos:</strong> solo uno percibe retribuciones íntegras (el otro puede reducir jornada pero con reducción proporcional de sueldo), salvo que haya <strong>más de un hijo enfermo</strong> en la misma unidad familiar.</li>
+              <li><strong>Matrimonio o pareja de hecho de la persona enferma:</strong> pasa a tener derecho quien sea su cónyuge o pareja de hecho (si reúne requisitos).</li>
+              <li><strong>Separación, divorcio o violencia de género:</strong> corresponde al progenitor que conviva con la persona enferma (o por acuerdo / custodia).</li>
+            </ul>
+          </div>
+
+          <div style="display:grid; gap:var(--space-md); align-content:start;">
+            <span class="kicker">Línea de edades límite · Art. 49.1 e)</span>
+            <div class="lollipop-list">
+              <div class="lollipop-row">
+                <div class="lollipop-meta">
+                  <span class="lollipop-label">Diagnóstico obligatorio antes de</span>
+                  <span class="lollipop-val tabular">18 años</span>
+                </div>
+                <div class="lollipop-track"><div class="lollipop-bar sky" style="width: 55%;"></div></div>
+              </div>
+              <div class="lollipop-row">
+                <div class="lollipop-meta">
+                  <span class="lollipop-label">Límite general (si sigue cuidado continuo)</span>
+                  <span class="lollipop-val tabular">23 años</span>
+                </div>
+                <div class="lollipop-track"><div class="lollipop-bar grape" style="width: 72%;"></div></div>
+              </div>
+              <div class="lollipop-row">
+                <div class="lollipop-meta">
+                  <span class="lollipop-label">Si acredita discapacidad ≥ 65% antes de los 23</span>
+                  <span class="lollipop-val tabular">26 años</span>
+                </div>
+                <div class="lollipop-track"><div class="lollipop-bar" style="width: 85%;"></div></div>
+              </div>
+              <div class="lollipop-row">
+                <div class="lollipop-meta">
+                  <span class="lollipop-label">Gran discapacidad o Grado III dependencia</span>
+                  <span class="lollipop-val tabular">Prórroga sin tope</span>
+                </div>
+                <div class="lollipop-track"><div class="lollipop-bar tangerine" style="width: 100%;"></div></div>
+              </div>
+            </div>
+            <div class="exam-tip warning">
+              <strong>Excepción en Gran Discapacidad / Grado III:</strong> ambos progenitores pueden <strong>compartir el porcentaje de reducción hasta el 100%</strong> de forma simultánea y proporcional mientras persista cuidado y convivencia.
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN 6: MINI-TEST INTERACTIVO PARA OPOSITORES -->
+    <section id="sec-simulacro" class="section-block reveal">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">
+            <i data-lucide="award" width="15" height="15"></i>
+            Bloque 6 · Modo Simulacro de Examen
+          </span>
+          <h2 class="section-title">Comprueba si estás listo con 10 preguntas <em>trampa</em></h2>
+          <p class="prose">
+            Preguntas tipo test redactadas con las trampas habituales de los tribunales sobre las últimas reformas de los artículos 48 y 49. Tu puntuación se guarda automáticamente.
+          </p>
+        </div>
+        <button type="button" class="study-check-btn" data-block="b6" aria-pressed="false" onclick="toggleStudyBlock('b6')">
+          <i data-lucide="circle" width="16" height="16"></i>
+          Marcar bloque estudiado
+        </button>
+      </div>
+
+      <article class="card shadow-pink">
+        <div style="display:grid; gap:var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="badge" id="quiz-counter">Pregunta 1 de 10</span>
+              <span class="badge positive tabular" id="quiz-score-badge">Aciertos: 0</span>
+              <span class="badge sky tabular" id="quiz-best-badge">Mejor marca: 0 / 10</span>
+            </div>
+            <button type="button" class="btn btn-soft" id="quiz-reset-btn" onclick="resetQuiz(this)">
+              <i data-lucide="rotate-ccw" width="16" height="16"></i>
+              Reiniciar test
+            </button>
+          </div>
+
+          <div id="quiz-stage" style="display:grid; gap:var(--space-md);">
+            <h3 class="subhead" id="quiz-question">Cargando pregunta…</h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback" style="display:none;" aria-live="polite"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+              <button type="button" class="btn btn-quiet" id="quiz-prev-btn" onclick="prevQuestion()">
+                <i data-lucide="arrow-left" width="16" height="16"></i>
+                Anterior
+              </button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()">
+                Siguiente pregunta
+                <i data-lucide="arrow-right" width="16" height="16"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- FUENTES -->
+    <footer class="footer-note">
+      <span class="kicker">Fuentes normativas de referencia</span>
+      <p class="muted">
+        Elaborado íntegramente a partir de la redacción actualizada de los artículos 48 y 49 del Texto Refundido de la Ley del Estatuto Básico del Empleado Público (TREBEP), incorporando la referencia a la Ley Orgánica 3/2021, de 24 de marzo, de regulación de la eutanasia (art. 48 n) y a la Ley 29/2011, de 22 de septiembre, de Reconocimiento y Protección Integral a las Víctimas del Terrorismo (art. 49.1 f).
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    var appState = {
+      studiedBlocks: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      bestScore: 0
+    };
+
+    var kinState = {
+      event: 'hosp',
+      rel: 'spouse'
+    };
+
+    var birthState = {
+      family: 'bi',
+      discap: false,
+      multi: false,
+      hospWeeks: 0
+    };
+
+    var quizData = [
+      {
+        q: `Fallece tu suegro (1.er grado de afinidad) en distinta localidad a la de tu residencia/trabajo. ¿Cuántos días hábiles te corresponden según el art. 48 a bis)?`,
+        options: [
+          `10 días hábiles`,
+          `5 días hábiles`,
+          `4 días hábiles`,
+          `3 días hábiles`
+        ],
+        correct: 1,
+        explain: `Art. 48 a bis): los 10 días hábiles son solo para cónyuge, pareja de hecho o 1.er grado de consanguinidad. Para 1.er grado de afinidad o 2.º grado (consanguinidad o afinidad) son 3 días hábiles en la misma localidad y 5 días hábiles en distinta localidad.`
+      },
+      {
+        q: `¿Dentro de qué plazo puede iniciarse el permiso por fallecimiento del art. 48 a bis) y cómo puede disfrutarse?`,
+        options: [
+          `Solo el mismo día del fallecimiento o el siguiente hábil, de forma continuada`,
+          `Dentro de las 2 semanas posteriores, siempre continuado`,
+          `En cualquier momento dentro de las 4 semanas posteriores, incluso de forma discontinua si las necesidades del servicio lo permiten`,
+          `Dentro del mes natural siguiente, pero sin poder fraccionarlo`
+        ],
+        correct: 2,
+        explain: `Art. 48 a bis): puede iniciarse a voluntad en cualquier momento dentro de las cuatro semanas posteriores a la fecha del fallecimiento, y disfrutarse de forma discontinua si las necesidades del servicio lo permiten (iniciándolo dentro de esas 4 semanas).`
+      },
+      {
+        q: `Una persona que no es familiar tuyo convive contigo en el mismo domicilio y sufre una hospitalización que requiere tu cuidado efectivo. ¿Tienes permiso según el art. 48 a)?`,
+        options: [
+          `No, el art. 48 a) solo protege hasta el 2.º grado de consanguinidad o afinidad`,
+          `Sí, 4 días hábiles`,
+          `Sí, 5 días hábiles`,
+          `Solo si se formaliza antes como pareja de hecho`
+        ],
+        correct: 2,
+        explain: `Art. 48 a): reconoce 5 días hábiles por accidente/enfermedad grave, hospitalización o intervención sin hospitalización que precise reposo domiciliario de cualquier persona distinta que conviva en el mismo domicilio y requiera cuidado efectivo.`
+      },
+      {
+        q: `Si deseas acumular en jornadas completas el permiso de lactancia del art. 48 f), ¿cuándo podrás disfrutarlo?`,
+        options: [
+          `Únicamente una vez finalizados los ordinales 1.º y 2.º de las letras a) y b) del art. 49.1 (incluidas sus ampliaciones)`,
+          `Solo después de agotar también las 3 semanas de cuidado del menor del ordinal 3.º`,
+          `En cualquier momento antes de que el hijo cumpla 18 meses`,
+          `Solo si el otro progenitor te cede su mitad del permiso`
+        ],
+        correct: 0,
+        explain: `Art. 48 f): la lactancia es individual e intransferible y la modalidad acumulada en jornadas completas se disfruta únicamente una vez finalizados los periodos previstos en los ordinales 1.º y 2.º (las 6 + 11 semanas, o 6 + 22 en monoparentalidad) de las letras a) y b) del art. 49.1, incluidas ampliaciones.`
+      },
+      {
+        q: `En el caso de una familia monoparental por nacimiento (única persona progenitora), ¿cuál es la duración total y el reparto del permiso del art. 49.1 a)?`,
+        options: [
+          `20 semanas: 6 obligatorias + 11 acumuladas/interrumpidas + 3 hasta los 8 años`,
+          `32 semanas: 6 obligatorias + 20 acumuladas/interrumpidas + 6 hasta los 8 años`,
+          `34 semanas: 6 obligatorias + 22 hasta los 12 meses + 6 hasta los 8 años`,
+          `34 semanas: 12 obligatorias + 16 hasta los 12 meses + 6 hasta los 8 años`
+        ],
+        correct: 2,
+        explain: `Art. 49.1 a): en monoparentalidad el permiso es de 34 semanas, repartidas en: 1.º) 6 semanas de descanso obligatorio, 2.º) 22 semanas hasta que el hijo cumpla 12 meses, y 3.º) 6 semanas para el cuidado del menor hasta los 8 años.`
+      },
+      {
+        q: `Respecto al permiso parental del art. 49.1 c) de hasta 8 semanas hasta que el menor cumpla 8 años, ¿qué afirmación es CORRECTA?`,
+        options: [
+          `Es retribuido íntegramente y puede pedirse por días sueltos sin preaviso`,
+          `No tiene carácter retribuido, se realiza por semanas completas y exige un preaviso de 15 días`,
+          `Se puede transferir al otro progenitor si no se usa antes de los 12 meses`,
+          `Dura 8 semanas en biparentalidad y 16 semanas en monoparentalidad`
+        ],
+        correct: 1,
+        explain: `Art. 49.1 c): el permiso parental (hasta los 8 años) no tiene carácter retribuido, tiene una duración máxima de 8 semanas, es individual e intransferible, debe comunicarse con 15 días de antelación y se realiza por semanas completas.`
+      },
+      {
+        q: `Una funcionaria víctima de violencia de género o de violencia sexual reduce su jornada laboral. ¿Cuándo mantiene sus retribuciones íntegras según el art. 49.1 d)?`,
+        options: [
+          `Siempre, cualquiera que sea el porcentaje de reducción`,
+          `Cuando reduzca su jornada en al menos la mitad (50% o más)`,
+          `Cuando reduzca su jornada en un tercio o menos`,
+          `Nunca; toda reducción en el art. 49.1 d) conlleva disminución proporcional`
+        ],
+        correct: 2,
+        explain: `Art. 49.1 d): la funcionaria pública mantendrá sus retribuciones íntegras cuando reduzca su jornada en un tercio o menos (si la reducción es superior a un tercio, disminuye proporcionalmente).`
+      },
+      {
+        q: `En el permiso por cuidado de hijo menor afectado por cáncer u otra enfermedad grave (art. 49.1 e), ¿hasta qué edad máxima puede mantenerse si el hijo acredita una discapacidad ≥ 65% antes de cumplir los 23 años?`,
+        options: [
+          `Hasta los 21 años`,
+          `Hasta los 23 años`,
+          `Hasta los 26 años`,
+          `Hasta los 30 años en todo caso`
+        ],
+        correct: 2,
+        explain: `Art. 49.1 e): el límite general es de 23 años (si se diagnosticó antes de los 18), pero se mantiene hasta los 26 años si antes de alcanzar los 23 acredita un grado de discapacidad igual o superior al 65% (y puede prorrogarse más allá en gran discapacidad o grado III de dependencia).`
+      },
+      {
+        q: `¿En qué casos del art. 48 se incluye expresamente a las personas funcionarias trans gestantes?`,
+        options: [
+          `Únicamente en el permiso por lactancia (art. 48 f)`,
+          `En el art. 48 e) (exámenes prenatales y preparación al parto) y en el art. 49.1 a) (nacimiento, dentro de madre biológica)`,
+          `Solo en el art. 48 n) (prestación de ayuda para morir)`,
+          `En el art. 48 l) (matrimonio o pareja de hecho)`
+        ],
+        correct: 1,
+        explain: `Tanto el art. 48 e) («el término de funcionarias embarazadas incluye también a las personas funcionarias trans gestantes») como el art. 49.1 a) («el término de madre biológica incluye también a las personas trans gestantes») las incluyen de forma expresa.`
+      },
+      {
+        q: `El nuevo permiso del art. 48 n) vinculado a la Ley Orgánica 3/2021 de regulación de la eutanasia corresponde al funcionario cuando:`,
+        options: [
+          `Se trate exclusivamente de un familiar de primer grado en cualquier momento del mes anterior`,
+          `Sea el día en que se practique o autoadministre la prestación de ayuda para morir, siempre que la persona funcionaria haya sido designada por esta para acompañarla`,
+          `Se necesiten 5 días hábiles para trámites administrativos previos`,
+          `Exista un grado III de dependencia sin necesidad de designación`
+        ],
+        correct: 1,
+        explain: `Art. 48 n): comprende el día en el que se practique o autoadministre la prestación de ayuda para morir (LO 3/2021), siempre que la persona funcionaria haya sido designada por esta para acompañarla en dicho momento.`
+      }
+    ];
+
+    /* =====================================================================
+       PERSISTENCE HELPERS
+       ===================================================================== */
+    async function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback in standalone preview
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === 'object') {
+            if (Array.isArray(loaded.studiedBlocks)) appState.studiedBlocks = loaded.studiedBlocks;
+            if (typeof loaded.quizIndex === 'number') appState.quizIndex = loaded.quizIndex;
+            if (loaded.quizAnswers && typeof loaded.quizAnswers === 'object') appState.quizAnswers = loaded.quizAnswers;
+            if (typeof loaded.bestScore === 'number') appState.bestScore = loaded.bestScore;
+          }
+        }
+      } catch (e) {
+        // Ignore if shim not active
+      }
+    }
+
+    /* =====================================================================
+       STUDY PROGRESS TRACKER
+       ===================================================================== */
+    function renderStudyProgress() {
+      var total = 6;
+      var done = appState.studiedBlocks.length;
+      var pct = Math.round((done / total) * 100);
+
+      var fill = document.getElementById('progress-fill');
+      var track = document.getElementById('progress-bar-track');
+      var badge = document.getElementById('progress-badge');
+      var label = document.getElementById('progress-label');
+
+      if (fill) fill.style.width = pct + '%';
+      if (track) track.setAttribute('aria-valuenow', String(pct));
+      if (badge) badge.textContent = pct + '% completado';
+      if (label) {
+        label.innerHTML = 'Has marcado <strong>' + done + ' de ' + total + ' bloques</strong> como estudiados. Marca cada bloque al terminarlo.';
+      }
+
+      var btns = document.querySelectorAll('.study-check-btn');
+      btns.forEach(function (btn) {
+        var id = btn.getAttribute('data-block');
+        var isDone = appState.studiedBlocks.indexOf(id) !== -1;
+        btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        btn.innerHTML = isDone
+          ? '<i data-lucide="check-circle-2" width="16" height="16"></i> Bloque dominado'
+          : '<i data-lucide="circle" width="16" height="16"></i> Marcar bloque estudiado';
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleStudyBlock(blockId) {
+      var idx = appState.studiedBlocks.indexOf(blockId);
+      if (idx === -1) {
+        appState.studiedBlocks.push(blockId);
+      } else {
+        appState.studiedBlocks.splice(idx, 1);
+      }
+      renderStudyProgress();
+      savePersistedState();
+    }
+
+    /* =====================================================================
+       KINSHIP SIMULATOR (Art. 48 a, a bis, i)
+       ===================================================================== */
+    function setKinEvent(ev) {
+      kinState.event = ev;
+      var group = document.getElementById('kin-event-group');
+      if (group) {
+        group.querySelectorAll('.chip').forEach(function (btn) {
+          var active = btn.getAttribute('data-event') === ev;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+      renderKinResult();
+    }
+
+    function setKinRel(rel) {
+      kinState.rel = rel;
+      var group = document.getElementById('kin-rel-group');
+      if (group) {
+        group.querySelectorAll('.chip').forEach(function (btn) {
+          var active = btn.getAttribute('data-rel') === rel;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+      renderKinResult();
+    }
+
+    function renderKinResult() {
+      var badgeEl = document.getElementById('kin-badge');
+      var resEl = document.getElementById('kin-result');
+      var expEl = document.getElementById('kin-explain');
+      if (!badgeEl || !resEl || !expEl) return;
+
+      var ev = kinState.event;
+      var rel = kinState.rel;
+
+      if (ev === 'hosp') {
+        badgeEl.textContent = `Art. 48 a)`;
+        if (rel === 'g2') {
+          resEl.textContent = `4 días hábiles`;
+          expEl.textContent = `Para familiar dentro del 2.º grado de consanguinidad o afinidad (hermanos, abuelos, nietos o cuñados), el permiso es de 4 días hábiles.`;
+        } else {
+          resEl.textContent = `5 días hábiles`;
+          expEl.textContent = `Para cónyuge, pareja de hecho, 1.er grado (consanguinidad o afinidad) y cualquier persona conviviente en el mismo domicilio que requiera cuidado efectivo.`;
+        }
+        return;
+      }
+
+      if (ev === 'death_same' || ev === 'death_diff') {
+        badgeEl.textContent = `Art. 48 a bis)`;
+        if (rel === 'spouse' || rel === 'g1c') {
+          resEl.textContent = `10 días hábiles`;
+          expEl.textContent = `Fallecimiento de cónyuge, pareja de hecho o 1.er grado de consanguinidad (padres/hijos): 10 días hábiles sin distinción de localidad. Inicio a voluntad dentro de las 4 semanas posteriores y posible disfrute discontinuo.`;
+        } else if (rel === 'conviv') {
+          resEl.textContent = `No incluido en 48 a bis)`;
+          expEl.textContent = `Ojo trampa: el conviviente sin vínculo familiar entra en el art. 48 a) (enfermedad/hospitalización), pero el art. 48 a bis) (fallecimiento) solo cita cónyuge, pareja de hecho y familiares de 1.er y 2.º grado.`;
+        } else {
+          if (ev === 'death_same') {
+            resEl.textContent = `3 días hábiles`;
+            expEl.textContent = `Fallecimiento de 1.er grado de afinidad (suegros, yerno/nuera) o 2.º grado (consanguinidad/afinidad) en la misma localidad. Flexible en 4 semanas.`;
+          } else {
+            resEl.textContent = `5 días hábiles`;
+            expEl.textContent = `Fallecimiento de 1.er grado de afinidad o 2.º grado en distinta localidad. Flexible en 4 semanas y posible disfrute discontinuo.`;
+          }
+        }
+        return;
+      }
+
+      if (ev === 'very_grave') {
+        badgeEl.textContent = `Art. 48 i)`;
+        if (rel === 'g1c' || rel === 'g1a') {
+          resEl.textContent = `Reducción hasta 50% (1 mes)`;
+          expEl.textContent = `Permiso retribuido de reducción de hasta el 50% de la jornada por plazo máximo de 1 mes para atender el cuidado de un familiar de primer grado por enfermedad muy grave (prorrateable si hay más titulares).`;
+        } else {
+          resEl.textContent = `Solo 1.er grado en 48 i)`;
+          expEl.textContent = `La reducción retribuida del art. 48 i) se limita a familiar de 1.er grado. Si es cónyuge, pareja de hecho o 2.º grado que no puede valerse o requiere paliativos, aplica la reducción con disminución proporcional del art. 48 h) o los 5/4 días del 48 a).`;
+        }
+      }
+    }
+
+    /* =====================================================================
+       FILTERABLE ART 48 TABLE
+       ===================================================================== */
+    function filterArt48(tag, clickedBtn) {
+      var parent = clickedBtn ? clickedBtn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.chip').forEach(function (btn) {
+          var isTarget = btn === clickedBtn;
+          btn.classList.toggle('active', isTarget);
+          btn.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+        });
+      }
+
+      var rows = document.querySelectorAll('#tabla-art48 tbody tr');
+      rows.forEach(function (tr) {
+        var tags = (tr.getAttribute('data-tags') || '').split(' ');
+        if (tag === 'all' || tags.indexOf(tag) !== -1) {
+          tr.classList.remove('is-hidden');
+        } else {
+          tr.classList.add('is-hidden');
+        }
+      });
+    }
+
+    /* =====================================================================
+       BIRTH / ADOPTION TIMELINE SIMULATOR (Art. 49.1 a & b)
+       ===================================================================== */
+    function setFamilyType(type) {
+      birthState.family = type;
+      var biBtn = document.getElementById('btn-biparental');
+      var monoBtn = document.getElementById('btn-monoparental');
+      if (biBtn) biBtn.setAttribute('aria-pressed', type === 'bi' ? 'true' : 'false');
+      if (monoBtn) monoBtn.setAttribute('aria-pressed', type === 'mono' ? 'true' : 'false');
+      renderBirthTimeline();
+    }
+
+    function toggleExtra(key) {
+      birthState[key] = !birthState[key];
+      var btn = document.getElementById('toggle-' + key);
+      if (btn) {
+        btn.classList.toggle('active', birthState[key]);
+        btn.setAttribute('aria-pressed', birthState[key] ? 'true' : 'false');
+      }
+      renderBirthTimeline();
+    }
+
+    function syncHospFromSlider(val) {
+      birthState.hospWeeks = parseInt(val, 10) || 0;
+      var hospLabel = document.getElementById('hosp-val');
+      if (hospLabel) {
+        hospLabel.textContent = birthState.hospWeeks + (birthState.hospWeeks === 1 ? ' semana' : ' semanas');
+      }
+      renderBirthTimeline();
+    }
+
+    function renderBirthTimeline() {
+      var isMono = birthState.family === 'mono';
+      var oblig = 6;
+      var flex = isMono ? 22 : 11;
+      var cuidado = isMono ? 6 : 3;
+
+      var perExtra = isMono ? 2 : 1;
+      var extra = 0;
+      if (birthState.discap) extra += perExtra;
+      if (birthState.multi) extra += perExtra;
+      extra += birthState.hospWeeks;
+
+      var total = oblig + flex + cuidado + extra;
+
+      var totalBadge = document.getElementById('total-weeks-badge');
+      var segOblig = document.getElementById('seg-oblig');
+      var segFlex = document.getElementById('seg-flex');
+      var segCuidado = document.getElementById('seg-cuidado');
+      var segExtra = document.getElementById('seg-extra');
+      var t2 = document.getElementById('card-tramo2-title');
+      var t3 = document.getElementById('card-tramo3-title');
+
+      if (totalBadge) totalBadge.textContent = 'Total: ' + total + ' semanas';
+      if (segOblig) {
+        segOblig.style.flexGrow = String(oblig);
+        segOblig.textContent = '1.º: ' + oblig + ' sem. oblig.';
+      }
+      if (segFlex) {
+        segFlex.style.flexGrow = String(flex);
+        segFlex.textContent = '2.º: ' + flex + ' sem. (<12 m)';
+      }
+      if (segCuidado) {
+        segCuidado.style.flexGrow = String(cuidado);
+        segCuidado.textContent = '3.º: ' + cuidado + ' sem. (<8 a)';
+      }
+      if (segExtra) {
+        if (extra > 0) {
+          segExtra.style.display = 'flex';
+          segExtra.style.flexGrow = String(extra);
+          segExtra.textContent = '+' + extra + ' sem. extra';
+        } else {
+          segExtra.style.display = 'none';
+        }
+      }
+      if (t2) t2.textContent = '2.º Descanso acumulado o interrumpido: ' + flex + ' semanas';
+      if (t3) t3.textContent = '3.º Cuidado del menor: ' + cuidado + ' semanas';
+    }
+
+    /* =====================================================================
+       QUIZ ENGINE (10 QUESTIONS)
+       ===================================================================== */
+    function countQuizCorrect() {
+      var hits = 0;
+      for (var i = 0; i < quizData.length; i++) {
+        if (appState.quizAnswers[i] === quizData[i].correct) {
+          hits++;
+        }
+      }
+      return hits;
+    }
+
+    function renderQuiz() {
+      var idx = appState.quizIndex;
+      if (idx < 0) idx = 0;
+      if (idx >= quizData.length) idx = quizData.length - 1;
+      appState.quizIndex = idx;
+
+      var item = quizData[idx];
+      var chosen = appState.quizAnswers[idx];
+      var hasAnswered = typeof chosen === 'number';
+
+      var counter = document.getElementById('quiz-counter');
+      var scoreBadge = document.getElementById('quiz-score-badge');
+      var bestBadge = document.getElementById('quiz-best-badge');
+      var qEl = document.getElementById('quiz-question');
+      var optsEl = document.getElementById('quiz-options');
+      var fbEl = document.getElementById('quiz-feedback');
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      var nextBtn = document.getElementById('quiz-next-btn');
+
+      var currentHits = countQuizCorrect();
+      if (currentHits > appState.bestScore) {
+        appState.bestScore = currentHits;
+      }
+
+      if (counter) counter.textContent = 'Pregunta ' + (idx + 1) + ' de ' + quizData.length;
+      if (scoreBadge) scoreBadge.textContent = 'Aciertos: ' + currentHits;
+      if (bestBadge) bestBadge.textContent = 'Mejor marca: ' + appState.bestScore + ' / ' + quizData.length;
+      if (qEl) qEl.textContent = item.q;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === quizData.length - 1;
+
+      if (optsEl) {
+        optsEl.innerHTML = '';
+        item.options.forEach(function (optText, optIdx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.disabled = hasAnswered;
+
+          if (hasAnswered) {
+            if (optIdx === item.correct) btn.classList.add('is-correct');
+            else if (optIdx === chosen) btn.classList.add('is-wrong');
+          }
+
+          var letter = ['A', 'B', 'C', 'D'][optIdx] || String(optIdx + 1);
+          btn.innerHTML = '<strong>' + letter + ')</strong> <span>' + optText + '</span>';
+          btn.onclick = function () { answerQuiz(optIdx); };
+          optsEl.appendChild(btn);
+        });
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          var ok = chosen === item.correct;
+          fbEl.style.display = 'grid';
+          fbEl.className = 'quiz-feedback ' + (ok ? 'ok' : 'ko');
+          fbEl.innerHTML = '<strong>' + (ok ? '¡Correcto!' : '¡Ojo, trampa de examen!') + '</strong><span>' + item.explain + '</span>';
+        } else {
+          fbEl.style.display = 'none';
+        }
+      }
+    }
+
+    function answerQuiz(optIdx) {
+      var idx = appState.quizIndex;
+      if (typeof appState.quizAnswers[idx] === 'number') return;
+      appState.quizAnswers[idx] = optIdx;
+      renderQuiz();
+      savePersistedState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex--;
+        renderQuiz();
+        savePersistedState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < quizData.length - 1) {
+        appState.quizIndex++;
+        renderQuiz();
+        savePersistedState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = '<i data-lucide="alert-circle" width="16" height="16"></i> Pulsa otra vez para reiniciar';
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = '<i data-lucide="rotate-ccw" width="16" height="16"></i> Reiniciar test';
+        if (window.lucide) window.lucide.createIcons();
+      }
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      savePersistedState();
+    }
+
+    /* =====================================================================
+       SCROLL REVEAL (IntersectionObserver)
+       ===================================================================== */
+    function initScrollReveals() {
+      var targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(function (el) { obs.observe(el); });
+    }
+
+    /* =====================================================================
+       BOOTSTRAP
+       ===================================================================== */
+    async function initApp() {
+      await loadPersistedState();
+      renderStudyProgress();
+      renderKinResult();
+      renderBirthTimeline();
+      renderQuiz();
+      initScrollReveals();
+      if (window.lucide) window.lucide.createIcons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Standalone mode
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
