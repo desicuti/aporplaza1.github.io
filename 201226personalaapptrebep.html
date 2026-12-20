@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Público (TREBEP) | A por plaza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --rainbow-vivid: linear-gradient(90deg, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #8B00FF);
+            --grad-1: linear-gradient(135deg, #FF512F, #DD2476);
+            --grad-2: linear-gradient(135deg, #4776E6, #8E54E9);
+            --grad-3: linear-gradient(135deg, #00F260, #0575E6);
+            --grad-blog: linear-gradient(135deg, #FDC830, #F37335);
+            
+            /* Colores CMY y Fluorescente */
+            --cmy-cyan: #00FFFF;
+            --cmy-magenta: #FF00FF;
+            --cmy-yellow: #FFFF00;
+            --verde-fluo: #39FF14;
+
+            --text-dark: #1A1A1A;
+            --white: #ffffff;
+            --border-thick: 5px solid #1A1A1A;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f4f8 100%);
+            color: var(--text-dark);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 1. HEADER ARCOÍRIS */
+        .header-rainbow {
+            background: var(--rainbow-vivid);
+            padding: 60px 20px 70px;
+            text-align: center;
+            border-bottom: var(--border-thick);
+            position: relative;
+        }
+
+        .header-rainbow h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: white;
+            text-shadow: 6px 6px 0px var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1.05;
+        }
+
+        .header-rainbow p {
+            background: var(--text-dark);
+            color: white;
+            display: inline-block;
+            padding: 10px 30px;
+            font-weight: 900;
+            margin-top: 20px;
+            transform: rotate(-1deg);
+            border: 3px solid white;
+        }
+
+        /* 2. BARRA DE NAVEGACIÓN SUPERIOR */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: var(--border-thick);
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 900;
+            background: white;
+            transition: 0.2s;
+            box-shadow: 5px 5px 0px var(--text-dark);
+            border-radius: 12px;
+        }
+
+        .nav-btn:hover { 
+            transform: translate(-3px, -3px); 
+            box-shadow: 8px 8px 0px var(--text-dark);
+            background: var(--text-dark);
+            color: white;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+
+        .section-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            text-transform: uppercase;
+            margin: 60px 0 30px;
+            display: inline-block;
+            background: var(--cmy-yellow);
+            padding: 8px 20px;
+            border: var(--border-thick);
+            box-shadow: 6px 6px 0px var(--text-dark);
+            transform: rotate(-0.5deg);
+        }
+
+        /* 3. BLOQUE DESTACADO: GUÍA VISUAL + CANCIÓN ART. 49 */
+        .featured-section {
+            background: var(--white);
+            border: var(--border-thick);
+            border-radius: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            overflow: hidden;
+            box-shadow: 12px 12px 0px var(--text-dark);
+        }
+
+        .featured-sidebar {
+            background: var(--grad-1);
+            padding: 50px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; 
+            border-right: var(--border-thick);
+            text-align: center;
+        }
+
+        .featured-sidebar i.icon-big {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.3));
+        }
+
+        .featured-sidebar h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            line-height: 1.1;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.25);
+        }
+
+        .featured-sidebar p {
+            margin: 20px 0 30px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            line-height: 1.4;
+        }
+
+        .btn-trebep-grande {
+            display: inline-block;
+            padding: 18px 30px;
+            background: var(--verde-fluo);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 15px;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.2rem;
+            border: var(--border-thick);
+            box-shadow: 6px 6px 0px var(--text-dark);
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-trebep-grande:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--text-dark);
+            filter: brightness(1.08);
+        }
+
+        /* CONTENEDOR DE VÍDEO RESPONSIVE */
+        .video-content {
+            padding: 40px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .video-content small {
+            font-weight: 900;
+            color: #DD2476;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .video-content h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.7rem;
+            margin: 8px 0 15px;
+            text-transform: uppercase;
+        }
+
+        .video-content p {
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+            border: var(--border-thick);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 6px 6px 0px var(--text-dark);
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 4. GRID ESCALABLE PARA OTROS ARTÍCULOS DEL TREBEP */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            border: var(--border-thick);
+            border-radius: 40px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 10px 10px 0px var(--text-dark);
+            transition: 0.3s;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card:hover { transform: scale(1.02); }
+        .card i { font-size: 3.8rem; margin-bottom: 20px; filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.2)); }
+        .card h3 { font-family: 'Archivo Black', sans-serif; margin-bottom: 12px; font-size: 1.5rem; text-transform: uppercase; }
+        .card p { font-weight: 600; font-size: 1.05rem; margin-bottom: 25px; line-height: 1.4; }
+
+        .card-tag {
+            display: inline-block;
+            background: var(--text-dark);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 900;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border: 2px solid white;
+        }
+
+        .card-grad-1 { background: var(--grad-1); }
+        .card-grad-2 { background: var(--grad-2); }
+        .card-grad-3 { background: var(--grad-3); }
+        .card-grad-blog { background: var(--grad-blog); color: var(--text-dark); }
+
+        /* ESTILOS DE BOTONES CMY */
+        .btn-base {
+            display: inline-block;
+            padding: 12px 30px;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 900;
+            border: 3px solid var(--text-dark);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+        
+        .btn-base:hover {
+            transform: translateY(-3px);
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.25);
+        }
+
+        .btn-yellow { background: var(--cmy-yellow); }
+        .btn-magenta { background: var(--cmy-magenta); color: white; }
+        .btn-cyan { background: var(--cmy-cyan); }
+        .btn-white { background: var(--white); }
+
+        /* 5. LISTA RÁPIDA PARA FUTUROS ARTÍCULOS */
+        .articles-index {
+            margin-top: 60px;
+            background: var(--white);
+            border: var(--border-thick);
+            border-radius: 35px;
+            padding: 40px;
+            box-shadow: 10px 10px 0px var(--cmy-cyan);
+        }
+
+        .articles-index h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .article-row {
+            border-bottom: 2px dashed #ccc;
+            padding: 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .article-row:last-child { border-bottom: none; }
+        .article-row small { font-weight: 900; color: #4776E6; text-transform: uppercase; display: block; }
+        .article-row strong { font-size: 1.2rem; }
+
+        /* 6. FOOTER */
+        footer {
+            margin-top: 100px;
+            padding: 80px 20px;
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .cta-final {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: #FFFF00;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .cta-final:hover { transform: scale(1.05); color: #00FF00; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .featured-sidebar {
+                border-right: none;
+                border-bottom: var(--border-thick);
+                padding: 40px 25px;
+            }
+            .video-content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-rainbow">
+        <h1>PERSONAL PÚBLICO<br>(TREBEP)</h1>
+        <p>ESQUEMAS, CANCIONES Y ANÁLISIS ARTÍCULO A ARTÍCULO ⚖️</p>
+        
+        <div class="nav-bar">
+            <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> INICIO</a>
+            <a href="https://desicuti.github.io/apporplaza1.github.io/esquemas230225.html" class="nav-btn"><i class="fas fa-folder-open"></i> RECURSOS</a>
+            <a href="https://www.youtube.com/@aporplaza" target="_blank" class="nav-btn"><i class="fab fa-youtube"></i> YOUTUBE</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- SECCIÓN DESTACADA: GUÍA VISUAL + CANCIÓN ARTÍCULO 49 -->
+        <section class="featured-section">
+            <div class="featured-sidebar">
+                <i class="fas fa-book-open icon-big"></i>
+                <h2>Permisos y Conciliación</h2>
+                <p>Accede a la guía visual interactiva para dominar los permisos de los funcionarios y sus plazos sin equivocarte en el test.</p>
+                <a href="https://desicuti.github.io/aporplaza1.github.io/Guía_Visual_TREBEP__Artículos_48_y_49_para_Opositores.html" target="_blank" rel="noopener noreferrer" class="btn-trebep-grande">
+                    Artículos 48 y 49 del TREBEP <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+
+            <div class="video-content">
+                <small><i class="fas fa-music"></i> Canción para memorizar</small>
+                <h3>Resumen del Artículo 49: Conciliación</h3>
+                <p>Escucha y memoriza los permisos por motivos de conciliación de la vida personal, familiar y laboral, por razón de violencia de género o sexual y para las víctimas de terrorismo.</p>
+                
+                <div class="video-wrapper">
+                    <iframe 
+                        src="https://www.youtube.com/embed/sRCaX9IBzWY" 
+                        title="Canción resumen Artículo 49 del TREBEP - Conciliación" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PREPARADA PARA OTROS ARTÍCULOS -->
+        <h2 class="section-title">Más artículos del TREBEP</h2>
+
+        <section class="bento-grid">
+            <!-- Tarjeta plantilla 1 -->
+            <div class="card card-grad-2">
+                <div>
+                    <span class="card-tag">Próximamente</span><br>
+                    <i class="fas fa-users"></i>
+                    <h3>Clases de Personal</h3>
+                    <p>Artículos 8 al 12: Funcionarios de carrera, interinos, personal laboral y eventual.</p>
+                </div>
+                <a href="#" class="btn-base btn-yellow">ANALIZAR</a>
+            </div>
+
+            <!-- Tarjeta plantilla 2 -->
+            <div class="card card-grad-3">
+                <div>
+                    <span class="card-tag">Próximamente</span><br>
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Situaciones Administrativas</h3>
+                    <p>Artículos 85 al 92: Servicio activo, servicios especiales, excedencias y suspensión.</p>
+                </div>
+                <a href="#" class="btn-base btn-magenta">ANALIZAR</a>
+            </div>
+
+            <!-- Tarjeta plantilla 3 -->
+            <div class="card card-grad-blog">
+                <div>
+                    <span class="card-tag">Próximamente</span><br>
+                    <i class="fas fa-gavel"></i>
+                    <h3>Régimen Disciplinario</h3>
+                    <p>Artículos 93 al 98: Faltas muy graves, graves y leves, sanciones y prescripción.</p>
+                </div>
+                <a href="#" class="btn-base btn-white">ANALIZAR</a>
+            </div>
+        </section>
+
+        <!-- ÍNDICE AMPLIABLE DE ANÁLISIS -->
+        <section class="articles-index">
+            <h2><i class="fas fa-list-check"></i> Índice de artículos analizados</h2>
+
+            <div class="article-row">
+                <div>
+                    <small>Disponible · Guía visual + Canción</small>
+                    <strong>Artículos 48 y 49 — Permisos de los funcionarios y conciliación</strong>
+                </div>
+                <a href="https://desicuti.github.io/aporplaza1.github.io/Guía_Visual_TREBEP__Artículos_48_y_49_para_Opositores.html" target="_blank" rel="noopener noreferrer" class="btn-base btn-cyan">ABRIR GUÍA</a>
+            </div>
+
+            <!-- Duplica este bloque cada vez que añadas un nuevo artículo -->
+            <div class="article-row">
+                <div>
+                    <small>En preparación</small>
+                    <strong>Artículo 50 — Vacaciones de los funcionarios públicos</strong>
+                </div>
+                <span class="btn-base btn-yellow" style="opacity: 0.7; cursor: default;">PRÓXIMAMENTE</span>
+            </div>
+
+            <div class="article-row">
+                <div>
+                    <small>En preparación</small>
+                    <strong>Artículos 52 a 54 — Código de conducta y principios éticos</strong>
+                </div>
+                <span class="btn-base btn-yellow" style="opacity: 0.7; cursor: default;">PRÓXIMAMENTE</span>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <a href="https://www.youtube.com/@aporplaza" target="_blank" class="cta-final">¡DAME APOYO EN YOUTUBE!</a>
+        <p style="font-weight: 300; opacity: 0.6;">© 2026 A POR PLAZA | TU HUB DE CONFIANZA</p>
+    </footer>
+
+</body>
+</html>
